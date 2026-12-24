@@ -1,0 +1,10 @@
+<!doctype html><html lang="tr"><head><meta charset="UTF-8"><style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#111;cursor:crosshair;font-family:Segoe UI,sans-serif}
+img{width:100%;height:100%;object-fit:fill;display:block}.tip{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#101827ed;color:#fff;border:1px solid #61738a;border-radius:9px;padding:10px 15px;z-index:2;white-space:nowrap;box-shadow:0 5px 25px #0008}.tip small{color:#b9c7d8;margin-left:12px}#cross{position:fixed;width:20px;height:20px;border:2px solid white;border-radius:50%;box-shadow:0 0 0 1px #111;pointer-events:none;display:none}
+</style></head><body><div class="tip"><b>⌖ Ekrandan renk seç</b><small>Bir noktaya tıkla · ESC ile iptal</small></div><img id="shot"><canvas id="c" hidden></canvas><div id="cross"></div><script>
+const img=document.getElementById('shot'),canvas=document.getElementById('c'),cross=document.getElementById('cross');
+window.pickerAPI.onImage(src=>img.src=src);
+document.addEventListener('mousemove',e=>{cross.style.display='block';cross.style.left=(e.clientX-10)+'px';cross.style.top=(e.clientY-10)+'px'});
+document.addEventListener('click',e=>{if(e.target.closest('.tip'))return;canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;let ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0);let x=Math.max(0,Math.min(canvas.width-1,Math.floor(e.clientX/innerWidth*canvas.width))),y=Math.max(0,Math.min(canvas.height-1,Math.floor(e.clientY/innerHeight*canvas.height)));let [r,g,b]=ctx.getImageData(x,y,1,1).data;let hex='#'+[r,g,b].map(v=>v.toString(16).padStart(2,'0')).join('').toUpperCase();window.pickerAPI.pick(hex)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')window.pickerAPI.cancel()});
+</script></body></html>
